@@ -226,3 +226,14 @@ GEOJSON_CASAS_DECIMAIS = 3
 # use ELEICOES_MAP_STYLE=white-bg (só os polígonos, sem ruas).
 import os as _os
 MAP_STYLE = _os.environ.get("ELEICOES_MAP_STYLE", "carto-positron")
+
+# ---------------------------------------------------------------------------
+# Pacote público da base real (release do GitHub; ver dados_publicos.py)
+# ---------------------------------------------------------------------------
+DADOS_TAG = "dados-real-2026-11-06"
+DADOS_URL = _os.environ.get(
+    "ELEICOES_DADOS_URL",
+    f"https://github.com/douglasbenhurh/eleicoes2026-viradas/releases/download/{DADOS_TAG}/dados_real.zip")
+# SHA-256 do dados_real.zip publicado; o download é recusado se não conferir
+DADOS_SHA256 = _os.environ.get(
+    "ELEICOES_DADOS_SHA256", "25a568856dd6b4a6664350716fbec0f30dfa99e25646e90a64445f70e988c362")

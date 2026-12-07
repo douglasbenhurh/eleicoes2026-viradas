@@ -174,6 +174,21 @@ Observações da execução:
      o escopo `nav_*` é a fonte da verdade: o valor de cada widget é alinhado a ele antes de
      desenhar, e a escolha do usuário volta ao escopo por `on_change`.
 
+## Publicação da base e organização de `data/` (07/12/2026)
+
+- **Repositório público** `douglasbenhurh/eleicoes2026-viradas` (licença MIT). `data/` continua
+  fora do git.
+- **Pacote público da base real** (`dados_publicos.py`): `empacotar` só aceita base com auditoria
+  APROVADO ou APROVADO COM RESSALVAS e leva `base/`, `analise/`, relatórios e a malha
+  (34 arquivos, 214 MB, SHA-256 `25a56885…c362`). Publicado no release `dados-real-2026-11-06`.
+  `baixar` recusa o pacote se o SHA-256 não conferir e recusa caminhos fora de `real/` e
+  `compartilhado/`. O `app.py` chama `garantir_base()` quando não há base local (deploy).
+  Testes: `tests/test_dados_publicos.py`.
+- **Limpeza de `data/`** (nenhum dado analítico removido): `real/staging/trabalho.duckdb`
+  (1,1 GB, recriado a cada execução, não usado pelo painel), temporários do DuckDB em
+  `staging/tmp`, `data/etapa.py` (cópia parcial de `etapa_tmp.py`) e `data/real_pipeline.log`
+  (log de uma execução falha em outro ambiente). `data/` foi de 1,5 GB para 448 MB.
+
 ## Limitações que permanecem
 
 - **Tabela TSE → IBGE.** O de-para de municípios vem de uma tabela pública no GitHub

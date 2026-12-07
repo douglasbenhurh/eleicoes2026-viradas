@@ -36,6 +36,15 @@ paginas = {
 }
 pg = st.navigation(paginas)
 
+# ---- Sem base local (ex.: deploy público): baixa o pacote da base real publicado no GitHub
+if not P.modos_disponiveis():
+    import dados_publicos
+    with st.spinner("Baixando a base pública processada (~200 MB, só na primeira vez)..."):
+        try:
+            dados_publicos.garantir_base()
+        except Exception as exc:  # noqa: BLE001 — o erro aparece na página, sem base parcial
+            st.error(f"Não foi possível baixar a base pública: {exc}")
+
 # ---- Barra lateral: modo, status da auditoria e escopo
 disp = P.modos_disponiveis()
 if disp:

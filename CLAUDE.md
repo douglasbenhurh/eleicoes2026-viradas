@@ -45,10 +45,17 @@ ELEICOES_MODO=demo streamlit run app.py
 streamlit run app.py                               # painel (abre a base real se existir)
 ELEICOES_MAP_STYLE=white-bg streamlit run app.py   # sem internet para o mapa-base
 
-python -m pytest -q                                # 36 testes, sem rede, em diretório temporário
+python -m pytest -q                                # 40 testes, sem rede, em diretório temporário
 python -m pytest tests/test_painel.py -q
 python -m pytest "tests/test_qualidade.py::test_origem_prefere_o_mais_recente_entre_zip_e_pasta" -q
+
+# Base pública (release do GitHub)
+python dados_publicos.py empacotar   # data/dados_real.zip + .sha256 (só com auditoria aprovada)
+python dados_publicos.py baixar      # baixa, confere SHA-256 e extrai em data/
 ```
+
+Ao republicar a base: novo release com outra tag, e atualize `DADOS_TAG` e `DADOS_SHA256` em
+`config.py` (o `app.py` baixa o pacote sozinho quando não há base local, como no deploy).
 
 Não há linter, formatador nem typechecker configurados; a validação é o `pytest`.
 

@@ -8,6 +8,15 @@ associações estatísticas e estimativas de modelo aparecem separados.
 Fontes: [Resultados 2026](https://dadosabertos.tse.jus.br/dataset/resultados-2026) e
 [Eleitorado 2026](https://dadosabertos.tse.jus.br/dataset/eleitorado-2026) — Portal de Dados Abertos do TSE.
 
+## Só quero abrir o painel
+
+A base real já processada (auditoria **APROVADO**, 06/11/2026) está publicada no release
+[`dados-real-2026-11-06`](https://github.com/douglasbenhurh/eleicoes2026-viradas/releases/tag/dados-real-2026-11-06)
+(`dados_real.zip`, ~214 MB, com `.sha256`). Sem base local, o `streamlit run app.py` baixa esse
+pacote sozinho na primeira vez, confere o SHA-256 e extrai em `data/`. Para baixar à mão:
+`python dados_publicos.py baixar`. O pacote traz `base/`, `analise/`, o relatório de qualidade e
+a malha municipal; não traz os ZIPs do TSE, o *staging* nem o banco de trabalho.
+
 ## Passo a passo
 
 1. Instale as dependências (Python 3.10+):
@@ -95,6 +104,7 @@ município no mapa desce um nível.
 | `pipeline.py` | Orquestração |
 | `app.py`, `painel.py`, `paginas/` | Dashboard |
 | `gerar_dados_demo.py` | Dados sintéticos no layout do TSE, só para testes |
+| `dados_publicos.py` | Empacota a base real para o release público e a baixa com conferência de SHA-256 |
 | `tests/` | Testes automatizados |
 | `AUDITORIA.md` | Problemas da fase 1 e correções |
 
@@ -103,6 +113,14 @@ Saídas, em `data/<modo>/`:
 - `base/agregado_{brasil,uf,municipio,zona,local}.parquet` — derivados da base por seção.
 - `analise/*.parquet` e `analise/resumo.json` — resultados das investigações.
 - `qualidade.{json,md}` e `auditoria_esquema.json`.
+
+Organização de `data/` (fora do git):
+- `compartilhado/` — malha do IBGE e de-para TSE→IBGE, comuns aos dois modos.
+- `<modo>/raw/` — ZIPs do TSE, quando baixados pelo pipeline (vazio se a origem foi `--origem`).
+- `<modo>/staging/*.parquet` — linhas brutas filtradas, com arquivo e linha de origem.
+- `<modo>/staging/trabalho.duckdb` — banco de trabalho do pipeline. Descartável: é apagado e
+  recriado a cada execução, e o painel não o usa.
+- `dados_real.zip` (+ `.sha256`) — pacote público gerado por `python dados_publicos.py empacotar`.
 
 ## Convenções
 
@@ -131,3 +149,7 @@ Saídas, em `data/<modo>/`:
   localizáveis por seção.
 - **Coordenadas** existem só para locais de votação, vindas do cadastro do TSE, quando presentes.
   Nenhuma posição de seção é inventada.
+
+## Licença
+
+Código sob a licença [MIT](LICENSE). Os dados são do TSE (Portal de Dados Abertos).
