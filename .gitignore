@@ -1,0 +1,13 @@
+data/
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+.tmp/
+.DS_Store
+.remember/
+# symlinks into .venv (broken in a fresh clone)
+.claude/skills/
+.agents/
+# local helper with machine-specific paths
+etapa_tmp.py
