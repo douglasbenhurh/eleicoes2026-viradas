@@ -7,7 +7,8 @@ Pipeline Python + painel Streamlit que compara o 1º e o 2º turno da eleição 
 o uso do painel, a tabela de módulos, as convenções de colunas e as limitações metodológicas; o
 `AUDITORIA.md` é o histórico datado de problemas, correções e execuções reais. Repositório git
 público em GitHub (`douglasbenhurh/eleicoes2026-viradas`, branch `main`); o `AUDITORIA.md` continua
-sendo o registro metodológico das mudanças. `data/` nunca vai para o git.
+sendo o registro metodológico das mudanças. Painel público no Streamlit Community Cloud
+(https://eleicoes2026-viradas.streamlit.app/, deploy automático a cada push na `main`). `data/` nunca vai para o git.
 
 Código, identificadores, comentários e textos estão em português. Mantenha assim.
 
